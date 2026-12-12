@@ -1,0 +1,1 @@
+<?php require 'config.php';?><!doctype html><html><head><link rel="stylesheet" href="assets/style.css"></head><body><main class="wrap panel"><h1>🎉 Order received!</h1><p>Your order number is #<?=h($_GET['id']??'')?>. Cash on Delivery selected.</p><a class="btn" href="index.php">Back to home</a></main></body></html>

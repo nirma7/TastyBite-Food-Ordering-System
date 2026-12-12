@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS food_ordering CHARACTER SET utf8mb4; USE food_ordering;
+CREATE TABLE customers(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120),email VARCHAR(160) UNIQUE,phone VARCHAR(30),password VARCHAR(255));
+CREATE TABLE admins(id INT AUTO_INCREMENT PRIMARY KEY,username VARCHAR(80) UNIQUE,password VARCHAR(255));
+CREATE TABLE categories(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(80));
+CREATE TABLE food_items(id INT AUTO_INCREMENT PRIMARY KEY,category_id INT,name VARCHAR(120),description TEXT,price DECIMAL(10,2),image VARCHAR(255),active TINYINT DEFAULT 1);
+CREATE TABLE addons(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(80),price DECIMAL(10,2),addon_group VARCHAR(40));
+CREATE TABLE food_addons(food_id INT,addon_id INT,PRIMARY KEY(food_id,addon_id));
+CREATE TABLE orders(id INT AUTO_INCREMENT PRIMARY KEY,customer_id INT,total DECIMAL(10,2),payment_method VARCHAR(20),payment_status VARCHAR(20) DEFAULT 'PENDING',order_status VARCHAR(30) DEFAULT 'PLACED',address TEXT,phone VARCHAR(30),created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE order_items(id INT AUTO_INCREMENT PRIMARY KEY,order_id INT,food_id INT,food_name VARCHAR(120),qty INT,unit_price DECIMAL(10,2));
+CREATE TABLE order_item_addons(id INT AUTO_INCREMENT PRIMARY KEY,order_item_id INT,addon_name VARCHAR(80),addon_price DECIMAL(10,2));
+INSERT INTO categories(name) VALUES('Pizza'),('Burgers'),('Indian Specials'),('Pasta');
+INSERT INTO addons(name,price,addon_group) VALUES('Paneer',40,'Toppings'),('Mushroom',30,'Toppings'),('Capsicum',20,'Toppings'),('Olives',25,'Toppings'),('Extra Cheese',35,'Toppings'),('Extra Butter',15,'Extras'),('Extra Pav',20,'Extras');
+INSERT INTO food_items(category_id,name,description,price,image) VALUES(1,'Classic Cheese Pizza','Tomato sauce, mozzarella and golden crust.',199,'pizza.svg'),(2,'Veg Burger','Crispy vegetable patty with lettuce.',129,'burger.svg'),(3,'Pav Bhaji','Mumbai-style bhaji with soft pav.',120,'pavbhaji.svg'),(4,'Creamy Veg Pasta','Creamy pasta with herbs.',169,'pasta.svg');
+INSERT INTO food_addons SELECT 1,id FROM addons WHERE addon_group='Toppings';
+INSERT INTO food_addons SELECT 3,id FROM addons WHERE addon_group='Extras' OR name='Extra Cheese';
