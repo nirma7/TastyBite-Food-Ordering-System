@@ -1,1 +1,1 @@
-<?php require 'config.php';$hash=password_hash('admin123',PASSWORD_DEFAULT);db()->prepare('INSERT INTO admins(username,password) VALUES(?,?) ON DUPLICATE KEY UPDATE password=VALUES(password)')->execute(['admin',$hash]);echo 'Admin created: admin / admin123. Delete this file now.';
+
